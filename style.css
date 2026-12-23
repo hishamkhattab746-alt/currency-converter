@@ -1,0 +1,407 @@
+:root {
+    --bg-body: #f4f7f9;
+    --card-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #64748b;
+    --border-color: #e1e8ed;
+    --header-bg: #004685;
+    --header-text: #ffffff;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --result-box-bg: #f8fafc;
+    --table-header-bg: #f1f5f9;
+    --table-hover: #f8fafc;
+    --accent-blue: #004685;
+}
+
+/* Dark Theme Variables */
+body.dark-mode {
+    --bg-body: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --header-bg: #0f172a;
+    --header-text: #38bdf8;
+    --input-bg: #0f172a;
+    --input-border: #475569;
+    --result-box-bg: #0f172a;
+    --table-header-bg: #334155;
+    --table-hover: #334155;
+    --accent-blue: #38bdf8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    padding: 40px 20px;
+}
+
+.converter-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* Header Style */
+.card-header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.last-updated {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-size: 1.2rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.card-body {
+    padding: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+}
+
+.reset-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.reset-btn:hover {
+    color: var(--accent-blue);
+}
+
+/* Converter Form Layout */
+.converter-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.custom-select, .amount-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+}
+
+.result-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.copy-btn {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px;
+}
+
+.equals-sign {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.result-input {
+    background-color: var(--result-box-bg);
+    font-weight: bold;
+    color: var(--accent-blue);
+    padding-right: 35px;
+}
+
+.swap-btn {
+    background-color: var(--result-box-bg);
+    border: 1px solid var(--input-border);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: 22px;
+    font-size: 1.2rem;
+    color: var(--accent-blue);
+}
+
+.swap-btn:hover {
+    background-color: var(--accent-blue);
+    color: #fff;
+    transform: rotate(180deg);
+}
+
+.result-box {
+    background-color: var(--result-box-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.result-box .rate-info {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.result-box .converted-amount {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+/* Table Style */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.exchange-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.exchange-table th {
+    background-color: var(--table-header-bg);
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.exchange-table td {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.exchange-table tr:hover {
+    background-color: var(--table-hover);
+}
+
+.currency-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.buy-rate { font-weight: 600; color: #16a34a; }
+.sell-rate { font-weight: 600; color: #dc2626; }
+
+/* History Section */
+.history-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.clear-history-btn {
+    background: none;
+    border: none;
+    color: #dc2626;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    background: var(--result-box-bg);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.empty-history {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.pulse-effect {
+    animation: pulse 0.3s ease-in-out;
+}
+
+@media (max-width: 600px) {
+    .converter-grid { grid-template-columns: 1fr; }
+    .swap-btn { margin: 0 auto; transform: rotate(90deg); }
+    .result-box { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* Exchange-rate API attribution */
+.api-attribution {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: 0.72;
+}
+.api-attribution a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+.api-attribution a:hover { text-decoration: underline; }
+
+.convert-btn {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.convert-btn:hover { background: #1d4ed8; }
+
+.currency-search {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 8px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+}
+.converter-grid .input-group { min-width: 0; }
+.table-container { max-height: 320px; overflow-y: auto; }
+
+.rate-note { margin: 8px 0 20px; font-size: 0.8rem; opacity: 0.75; text-align: center; }
+[hidden] { display: none !important; }
+.convert-btn:disabled, .custom-select:disabled { opacity: 0.5; cursor: not-allowed; }
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+#amountInput, #resultOutput, #exchangeRateText, #finalResultText, .buy-rate { direction: ltr; unicode-bidi: isolate; }
+
+.convert-btn.done { background: #16a34a; }
+.convert-btn.done:hover { background: #15803d; }
+
+/* ===== Mobile layout ===== */
+@media (max-width: 600px) {
+    body { padding: 8px; }
+    .converter-card { border-radius: 10px; }
+    .card-header { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
+    .card-header > div:first-child { flex: 1 1 0; min-width: 0; }
+    .card-header h2 { font-size: 1.2rem; }
+    .last-updated { font-size: 0.75rem; line-height: 1.4; margin-top: 2px; }
+    .theme-toggle-btn { font-size: 1rem; padding: 8px 12px; min-height: 40px; }
+    .card-body { padding: 16px; }
+    .section-header { margin-bottom: 14px; gap: 8px; }
+    .section-title { font-size: 1rem; }
+    .reset-btn { padding: 8px 4px; white-space: nowrap; }
+    .converter-grid { gap: 10px; margin-bottom: 16px; }
+    .input-group { gap: 6px; }
+    .equals-sign { margin: 0; font-size: 1.2rem; }
+    /* 16px stops iPhones from zooming in when a field is tapped */
+    .custom-select, .amount-input, .currency-search, .result-input { font-size: 16px; min-height: 44px; }
+    .swap-btn { width: 44px; height: 44px; }
+    .convert-btn { padding: 14px; font-size: 1.05rem; margin: 4px 0 12px; }
+    .result-box { padding: 14px; }
+    .table-container { max-height: 280px; margin-bottom: 20px; }
+    .exchange-table th { padding: 10px 8px; font-size: 0.78rem; }
+    .exchange-table td { padding: 10px 8px; font-size: 0.85rem; }
+    .currency-cell { gap: 6px; }
+    .history-item { font-size: 0.85rem; gap: 8px; }
+    .rate-note { margin: 4px 0 16px; }
+}
