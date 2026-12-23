@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="converter-card">
+        <!-- Card Header -->
+        <div class="card-header">
+            <div>
+                <h2 data-text="title">Currency Converter</h2>
+                <div class="last-updated" id="lastUpdated">Checking latest rates...</div>
+                <button type="button" class="reset-btn" id="retryBtn" data-text="retry" style="color:#fff; text-decoration:underline;" hidden>Retry</button>
+            </div>
+            <!-- Dark Mode Toggle Button -->
+            <div style="display:flex; gap:8px;">
+            <button class="theme-toggle-btn" id="langBtn" title="العربية / English">عربي</button>
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">🌙</button>
+            </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+            <div class="section-header">
+                <div class="section-title" data-text="subtitle">Live Currency Exchange</div>
+                <button class="reset-btn" id="resetBtn" title="Reset Inputs" data-text="reset">Reset 🔄</button>
+            </div>
+
+            <!-- Currency Selectors -->
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label for="fromCurrency" data-text="from">From</label>
+                    <input type="search" id="fromSearch" class="currency-search" placeholder="Search: USD, yen, ين" aria-label="Search From currency">
+                    <small id="fromSearchEmpty" data-text="noResults" role="status" hidden>No results</small>
+                    <select id="fromCurrency" class="custom-select">
+                        <option value="EGP" selected>EGP - Egyptian Pound</option>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="CHF">CHF - Swiss Franc</option>
+                        <option value="SAR">SAR - Saudi Riyal</option>
+                        <option value="AED">AED - UAE Dirham</option>
+                        <option value="KWD">KWD - Kuwaiti Dinar</option>
+                    </select>
+                </div>
+
+                <button class="swap-btn" id="swapBtn" title="Swap Currencies">&#8646;</button>
+
+                <div class="input-group">
+                    <label for="toCurrency" data-text="to">To</label>
+                    <input type="search" id="toSearch" class="currency-search" placeholder="Search: USD, yen, ين" aria-label="Search To currency">
+                    <small id="toSearchEmpty" data-text="noResults" role="status" hidden>No results</small>
+                    <select id="toCurrency" class="custom-select">
+                        <option value="EGP">EGP - Egyptian Pound</option>
+                        <option value="USD" selected>USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="CHF">CHF - Swiss Franc</option>
+                        <option value="SAR">SAR - Saudi Riyal</option>
+                        <option value="AED">AED - UAE Dirham</option>
+                        <option value="KWD">KWD - Kuwaiti Dinar</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Amount Input & Converted Result -->
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label for="amountInput" data-text="amount">Amount</label>
+                    <input type="number" id="amountInput" class="amount-input" value="1000" min="0" step="any">
+                </div>
+
+                <div class="equals-sign">=</div>
+
+                <div class="input-group">
+                    <label data-text="converted">Converted Amount</label>
+                    <div class="result-input-wrapper">
+                        <input type="text" id="resultOutput" class="amount-input result-input" readonly placeholder="0.00">
+                        <button class="copy-btn" id="copyBtn" title="Copy Result">📋</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="convert-btn" id="convertBtn">Convert</button>
+
+            <!-- Conversion Rate Details Box -->
+            <div class="result-box" id="resultBox">
+                <div class="rate-info" id="exchangeRateText">Loading exchange rates...</div>
+                <div class="converted-amount" id="finalResultText">Please wait</div>
+            </div>
+
+            <p class="rate-note" data-text="note">Indicative rates, updated once a day. Bank rates may differ.</p>
+
+            <!-- Rates Table Section -->
+            <div class="section-title" id="tableTitle">Exchange Rates Against EGP</div>
+            <input type="search" id="tableSearch" class="currency-search" placeholder="Search currencies..." aria-label="Search rates table">
+            <div class="table-container">
+                <table class="exchange-table">
+                    <thead>
+                        <tr>
+                            <th data-text="currency">Currency</th>
+                            <th id="rateHeader">Exchange Rate (EGP per 1 unit)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ratesTableBody">
+                        <!-- Rates populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+<!-- Conversion History Section -->
+            <div class="history-section">
+                <div class="history-header">
+                    <div class="section-title" style="margin-bottom:0;" data-text="history">Recent Calculations</div>
+                    <button class="clear-history-btn" id="clearHistoryBtn" data-text="clear">Clear History</button>
+                </div>
+                <ul class="history-list" id="historyList">
+                    <li class="empty-history">No calculations yet.</li>
+                </ul>
+            </div>
+
+            <div style="text-align:center; margin-top:16px; font-size:0.8rem;">
+                <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:inherit;">Rates By Exchange Rate API</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
